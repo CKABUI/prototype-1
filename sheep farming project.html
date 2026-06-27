@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Mara Farm - Herd Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#2f1500",
+                        "outline-variant": "#bec9be",
+                        "inverse-on-surface": "#f3f0e9",
+                        "on-primary-fixed-variant": "#00522a",
+                        "surface-container-high": "#ebe8e1",
+                        "secondary": "#855226",
+                        "primary-container": "#006837",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-secondary-fixed-variant": "#693b10",
+                        "on-background": "#1c1c18",
+                        "surface": "#fcf9f2",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#6f7a70",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3ec",
+                        "surface-dim": "#dcdad3",
+                        "primary-fixed": "#9ef6b6",
+                        "background": "#fcf9f2",
+                        "secondary-fixed-dim": "#fcb882",
+                        "on-tertiary-container": "#ffc784",
+                        "surface-container": "#f1eee7",
+                        "on-primary-fixed": "#00210e",
+                        "secondary-container": "#ffbb85",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-highest": "#e5e2db",
+                        "tertiary-container": "#7f4f00",
+                        "tertiary": "#5f3a00",
+                        "surface-tint": "#0b6d3b",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf9f2",
+                        "primary": "#004d27",
+                        "on-primary-container": "#8ee4a6",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#7a491d",
+                        "on-surface": "#1c1c18",
+                        "inverse-surface": "#31312c",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e5e2db",
+                        "primary-fixed-dim": "#83d99c",
+                        "on-surface-variant": "#3f4940",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#83d99c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "gutter-mobile": "12px",
+                        "base-unit": "4px",
+                        "container-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "label-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .status-badge { transition: transform 0.2s ease; }
+        .status-badge:active { transform: scale(0.95); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a Kenyan farmer wearing a green utility vest and a wide-brimmed sun hat. The lighting is warm, golden hour sunlight highlighting the weathered texture of his skin and the focused, expert expression in his eyes. The background shows a soft-focus pastoral landscape with rolling green hills of a modern Kenyan sheep farm. The overall aesthetic is corporate, reliable, and high-contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8DLUE5WwpUmW6qQE2gur74NTZWNcpchoZHMAHabzw_fAcUT-qC1296JUZPdS5OMREPQvrygzA4DK-jYg-yfyscjG9M591waQPics_vYbtuPFh3SeDx_nXStcxPJkJ2ozOxWilc7PmtKkwKR6E1mf1WLraDURLBr3S-5LHpzvhWBykypaooVgJwcTGJqnzQSVz_HeRw1OPD7DaP2fuV3y5VYUAiccB5W6PIyh0-9kqXI9MdcAbq2Jp54N4yNy1T99g5Si7xVeTnlA"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">Mara Farm</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="flex-grow pb-24">
+<!-- Search and Filters Section -->
+<div class="px-margin-mobile pt-6 space-y-4">
+<!-- Search Bar -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest border-2 border-outline-variant rounded-xl py-4 pl-12 pr-4 focus:ring-0 focus:border-primary text-body-md placeholder:text-on-surface-variant transition-all outline-none" placeholder="Search Tag ID or Breed" type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar py-1">
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-primary text-on-primary font-label-lg transition-transform active:scale-95">All</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-95">Ready</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-95">Sick</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-95">Sold</button>
+</div>
+</div>
+<!-- Herd Grid/List -->
+<div class="px-margin-mobile mt-6 grid grid-cols-1 gap-stack-md">
+<!-- Sheep Card: Healthy -->
+<div class="bg-surface-container-lowest border border-[#D1C7B7] rounded-xl p-4 shadow-sm relative overflow-hidden active:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean, high-contrast studio-style photograph of a healthy Dorper sheep with a distinct black head and a thick white body. The lighting is bright and even, emphasizing the wool texture and the animal's healthy posture. The background is a subtle, minimalist neutral tone that matches the earthy design system palette of the Mara Farm app. Professional livestock photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhk6FFR7EzPP3lRDr8_UVjS9u5EacOyWcRu9thOG1r-FQbmTSIOdzcHZuq91BtXwwt2GezDKlx9ifl6hap1ePeeKkJh659QpthFtMEgSlchN6w0rVtmrTQ-5SrXQOFttkAh7J58mleo8wzPuLEgUEIYoIUQrSKZ29MkH1f3Leo08cpWVP19x6VgwLF7aUsz27VqOKgOsldZjEt8tkMmE8xuvXQbEmDZRgo8MAP8qCFXFiRoSj95OgTnMNkTzLn45LuHfdhDHzrnLs"/>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface">#042</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Dorper • <span class="material-symbols-outlined text-[16px] align-middle" style="font-variation-settings: 'FILL' 1;">male</span></p>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">monitor_weight</span>
+<span class="font-label-lg text-label-lg text-on-surface">45.5 kg</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-1 px-2 py-1 rounded bg-[#E8F5E9] border border-[#2E7D32]">
+<span class="material-symbols-outlined text-[#2E7D32] text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-bold text-[#2E7D32] uppercase tracking-wider">Healthy</span>
+</div>
+<button class="text-on-surface-variant p-1">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sheep Card: Ready for Market -->
+<div class="bg-surface-container-lowest border border-[#D1C7B7] rounded-xl p-4 shadow-sm relative overflow-hidden active:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A robust Merino sheep standing proudly in a sun-drenched pasture. The sheep is well-fed and has a thick, clean fleece, signifying it is ready for market. High-contrast lighting captures the vibrant greens of the grass and the earthy browns of the soil. The image is crisp and professional, fitting the modern agricultural management theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7uBvAJiclTahX88DGSywbs_9hDenrC4A7KXaB54ZAhG3c5HNfzKqsZs-9RyyNIWl_ovLRW1M1Mh5dCcvRiOOxyl5zX3Dm5cjwn8gWiT77quSAnACdg5R4ODBkCG1Isd4iGGGJ3VTbjn6WOhbXrAfBkbXsZpI_3GZSmiyw2uXwfXLHUBD8JqoUFHP2I5KJ7bkK9CxOxLwzNYyQxcmYooxrzJiZeA5EADKK8BCuihsgkCGzy55ulovLKnwjvM_x4BgoUEfk6qOjDz0"/>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface">#089</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Merino • <span class="material-symbols-outlined text-[16px] align-middle" style="font-variation-settings: 'FILL' 1;">female</span></p>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">monitor_weight</span>
+<span class="font-label-lg text-label-lg text-on-surface">62.0 kg</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-1 px-2 py-1 rounded bg-[#FFF8E1] border border-[#F9A825]">
+<span class="material-symbols-outlined text-[#F9A825] text-sm" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="text-[10px] font-bold text-[#F9A825] uppercase tracking-wider">Ready</span>
+</div>
+<button class="text-on-surface-variant p-1">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sheep Card: Sick -->
+<div class="bg-surface-container-lowest border border-[#D1C7B7] rounded-xl p-4 shadow-sm relative overflow-hidden active:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a Red Maasai sheep showing signs of distress, with slightly slumped ears and a duller coat. The setting is a clean veterinary isolation pen with soft, diffused lighting. The photo is clinical yet empathetic, emphasizing the need for care. Earthy tones and high contrast ensure the details of the animal are clear for identification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPsLWehEpKoEllBRxM237Wzzdb2pMigv_2R9SVskTsAVlqtN9OvBYFcI9QJFH0954n1G68jHJcwSUzGxYI4hSJwa0nQmLMR0evox9_iF1rMtf64JHwcKdHFYZzojVTGY-Y2l6kkn8BZ0935eoT2f_IK5q4W18ZsLjQ4djT-VAVMlPd6tpkm1LntZrwz5ZF7TtxAZLFIMPO-Df7RKXXwtSRdhm6uX0vYJAp3DfJ6r4Zwpzj7KBocZEq_rYLWdjR1S_A4YuZ6FQRL_s"/>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface">#115</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Red Maasai • <span class="material-symbols-outlined text-[16px] align-middle" style="font-variation-settings: 'FILL' 1;">male</span></p>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">monitor_weight</span>
+<span class="font-label-lg text-label-lg text-on-surface">38.2 kg</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-1 px-2 py-1 rounded bg-[#FFEBEE] border border-[#C62828]">
+<span class="material-symbols-outlined text-[#C62828] text-sm" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="text-[10px] font-bold text-[#C62828] uppercase tracking-wider">Sick</span>
+</div>
+<button class="text-on-surface-variant p-1">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sheep Card: Healthy 2 -->
+<div class="bg-surface-container-lowest border border-[#D1C7B7] rounded-xl p-4 shadow-sm relative overflow-hidden active:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An energetic young Dorper lamb leaping in a green meadow. The shot captures the motion with sharp focus and high-speed photography. Bright, direct sunlight emphasizes the healthy white wool and dark facial features. The background is a vibrant, clear sky, symbolizing growth and vitality on the farm. Modern agricultural aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjnU_vlgw1EkUFdVNcnd89FFkwPGj2IRlR-NumB7iyhqxFocliWGRVIEDEIwh8ZXVrqFboSgx6ewArt1XUnb0ufjsmwtokryX6fBQzgQ-oYk_WlTCU4g1rdVbdu7PNrwiQcn85U5Xd8xs9hitA_usckFJjYPulGG29gfkYuQv2uDoTM5jeizZnL1FGD3ijuj--RBxcBhjZtCkWPYUC0fD1kLy0or6riSX-GmJFFavG7U0xATZt1AwjFBL8NgDDY7DM53jEErNeNig"/>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface">#201</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Dorper • <span class="material-symbols-outlined text-[16px] align-middle" style="font-variation-settings: 'FILL' 1;">female</span></p>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">monitor_weight</span>
+<span class="font-label-lg text-label-lg text-on-surface">22.8 kg</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-1 px-2 py-1 rounded bg-[#E8F5E9] border border-[#2E7D32]">
+<span class="material-symbols-outlined text-[#2E7D32] text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-bold text-[#2E7D32] uppercase tracking-wider">Healthy</span>
+</div>
+<button class="text-on-surface-variant p-1">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-16 h-16 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center z-50 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 py-3 pb-safe bg-surface border-t border-outline-variant z-50">
+<!-- Herd (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-md text-label-md">Herd</span>
+</a>
+<!-- Logs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Logs</span>
+</a>
+<!-- Market -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Market</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-label-md">More</span>
+</a>
+</nav>
+<script>
+        // Simple search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.bg-surface-container-lowest.border');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        // Filter chips interaction
+        const filterButtons = document.querySelectorAll('.flex-shrink-0');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary');
+                btn.classList.remove('bg-surface-container-</script></body></html>
